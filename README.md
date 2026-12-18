@@ -1,73 +1,49 @@
-# Better Leaf Drops
+# Arrows Shot Into Mobs Are Dropped When They Die
 
-Control exactly what leaves drop in Minecraft. Scale the vanilla stick, apple and
-sapling drops up or down, or define per-leaf rules for which leaves can drop what.
-With the default config nothing changes - leaves drop exactly like vanilla, only
-more or less when you ask for it.
+When a mob dies, every arrow stuck in it drops back as an item - no more vanishing arrows.
 
-**CurseForge: https://www.curseforge.com/minecraft/mc-mods/better-leaf-drops**
+## What it does
 
-## Supported versions
+- Tracks arrows that hit a mob and drops them as items on its death.
+- Works for all living entities; dropping for players is configurable.
+- Configurable cap on arrows dropped per mob.
 
-| Minecraft | Loaders |
-|---|---|
-| 1.12.2 | Forge |
-| 1.20.1 | Forge, Fabric |
-| 1.21.1 | Forge, Fabric, NeoForge |
-| 1.21.11 | Fabric, NeoForge |
-| 26.3 | Fabric, NeoForge |
-
-## Configuration
-
-`config/betterleafdrops.json` is created with defaults on first launch:
+## Configuration (`config/arrowdrop.json`)
 
 ```json
 {
-  "schema_version": 1,
   "enabled": true,
-  "defaults": {
-    "multipliers": {
-      "minecraft:stick": 1.0,
-      "minecraft:apple": 1.0,
-      "#saplings": 1.0
-    },
-    "allowed_drops": ["*"],
-    "apply_to": {
-      "player_break": true,
-      "natural_decay": true,
-      "explosion": false,
-      "other": false
-    },
-    "respect_silk_touch_and_shears": true
-  },
-  "rules": {
-    "minecraft:oak_leaves": {
-      "multipliers": { "minecraft:apple": 2.0 }
-    }
-  }
+  "max_arrows": 64,
+  "drop_for_players": true
 }
 ```
 
-- `multipliers` - 0 disables a drop, 2 doubles it, 1.5 means 1.5x on average
-  (stochastic rounding, never truncated down). `#saplings` matches every sapling.
-- `allowed_drops` - `*` allows everything vanilla produces; or list exact item ids
-  and `#saplings`.
-- `rules` - per-leaf overrides keyed by block id or tag (`#minecraft:leaves`).
-  Resolution: defaults, then matching tag rules in order, then the exact id.
-  Unspecified fields inherit.
-- Shears and silk touch are never touched: the leaf block itself is not transformed.
+## Supported versions
 
-## Architecture
+One Gradle project per loader/version in this repo: Minecraft 1.12.2, 1.20.1, 1.21.1, 1.21.11
+and 26.3 on Fabric, Forge and NeoForge.
 
-Each version folder is an independent Gradle project. The shared core
-(`LeafDropRules`, `LeafDropsConfig`) is pure Java with no Minecraft types; each
-variant only adapts its loader's loot pipeline:
-
-- 1.12.2 Forge - `HarvestDropsEvent`
-- 1.20.1/1.21.1/1.21.11/26.3 Fabric - Mixin on the loot-table generation path
-- modern Forge/NeoForge - Global Loot Modifier
+| Version | Forge | Fabric | NeoForge |
+|---|---|---|---|
+| 1.12.2 | yes | - | - |
+| 1.20.1 | yes | yes | - |
+| 1.21.1 | yes | yes | yes |
+| 1.21.11 | - | yes | yes |
+| 26.3 | - | yes | yes |
 
 ## Building
 
-All builds, tests and verification run **only on GitHub Actions** - never locally.
-See `GITHUB_ONLY_POLICY.md` in the parent workspace and `.github/workflows/build.yml`.
+Builds run only on GitHub Actions (`.github/workflows/build.yml`); every variant is built and
+unit-tested there. Check status with `gh run list` in the repo.
+
+## Download
+
+CurseForge project 1883989 - "Arrows Shot Into Mobs Are Dropped When They Die".
+
+## How it is implemented
+
+- Shared core in every variant: `ArrowDropRules` (pure decision rules), `ArrowDropConfig`
+  (`arrowdrop.json`), plus a JUnit test.
+- 1.12.2 has no arrow-count API: `ArrowDropHandler` counts arrow hits (`LivingHurtEvent` +
+  `EntityArrow` as the immediate damage source) and drops on `LivingDeathEvent`.
+- Modern versions read `LivingEntity.getArrowCount()` on death instead.
