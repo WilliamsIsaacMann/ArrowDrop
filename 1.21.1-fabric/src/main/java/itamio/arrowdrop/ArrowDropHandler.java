@@ -13,7 +13,7 @@ public final class ArrowDropHandler {
     }
 
     public static void afterDeath(LivingEntity entity, DamageSource source) {
-        if (!ArrowDropConfig.enabled() || entity.level().isClientSide) {
+        if (!ArrowDropConfig.enabled()) {
             return;
         }
         int stuck = entity.getArrowCount();

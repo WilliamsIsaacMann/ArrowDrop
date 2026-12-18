@@ -17,7 +17,7 @@ public final class ArrowDropHandler {
             return;
         }
         LivingEntity entity = event.getEntity();
-        if (entity == null || entity.level().isClientSide) {
+        if (entity == null) {
             return;
         }
         int stuck = entity.getArrowCount();
