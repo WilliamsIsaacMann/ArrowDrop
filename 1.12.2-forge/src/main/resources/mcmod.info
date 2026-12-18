@@ -1,0 +1,14 @@
+[{
+  "modid": "arrowdrop",
+  "name": "Arrows Shot Into Mobs Are Dropped When They Die",
+  "description": "Arrows stuck in mobs are dropped as items when the mob dies.",
+  "version": "1.0.0",
+  "mcversion": "1.12.2",
+  "url": "",
+  "updateUrl": "",
+  "authorList": ["Itamio"],
+  "credits": "",
+  "logoFile": "icon.png",
+  "screenshots": [],
+  "dependencies": []
+}]
