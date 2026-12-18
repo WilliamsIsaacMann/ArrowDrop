@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "arrowdrop",
+  "version": "${version}",
+  "name": "Arrows Shot Into Mobs Are Dropped When They Die",
+  "description": "Arrows stuck in mobs are dropped as items when the mob dies.",
+  "authors": [
+    "Itamio"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "itamio.arrowdrop.BetterLeafDropsMod"
+    ]
+  },
+  
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "~1.21.1",
+    "java": ">=21"
+  },
+  "icon": "icon.png"
+}
